@@ -81,7 +81,7 @@ export default function Home() {
     <main className="wrap">
       <header className="hero">
         <h1>Hi, I’m Yash Vora.</h1>
-        <p className="subtitle">I build self-evolving GTM systems.</p>
+        <p className="subtitle">I build and operate self-evolving GTM systems.</p>
         <Links className="links" />
         <div className="intro">
           <p>
