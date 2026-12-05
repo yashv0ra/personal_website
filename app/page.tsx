@@ -71,8 +71,8 @@ const projects = [
   },
   {
     name: "Buildspace",
-    tag: "AI · Nights & Weekends S5",
-    text: "Built a voice-to-voice agent before GPT-4o came out: An AI workout coach that would learn your routines and keep you motivated. Unfortunately, not the million-dollar idea.",
+    tag: "Nights & Weekends S5",
+    text: "Built a voice-to-voice agent before GPT-4o came out: An AI workout coach that would learn your routines and keep you motivated. Got a lot of experience building and talking directly to users, loved the experience",
   },
 ];
 
