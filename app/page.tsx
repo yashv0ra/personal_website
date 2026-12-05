@@ -10,8 +10,8 @@ const sidequests = [
     rest: " (literally) to land my first engineering internship.",
   },
   {
-    lead: "Ranked #710 in the world at Smash,",
-    rest: " and I’ve organized 70+ entrant tournaments since sophomore year of high school.",
+    lead: "Ranked #710 in the world at Smash Bros,",
+    rest: " and I’ve been organizing 70+ entrant tournaments since sophomore year of high school.",
   },
   {
     lead: "Automated coursework with agentic loops",
@@ -97,7 +97,7 @@ export default function Home() {
         <Links className="links" />
         <div className="intro">
           <p>
-            I’m a 22-year-old technical GTM specialist from San Jose and a Purdue graduate. My
+            I’m a 22-year-old technical GTM specialist from Palo Alto and a Purdue graduate. My
             interests are in all things startup and technology, including AI,
             robotics, and more.
           </p>
