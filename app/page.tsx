@@ -85,7 +85,7 @@ export default function Home() {
         <Links className="links" />
         <div className="intro">
           <p>
-            I’m a 22-year-old technical GTM specialist from San Jose. My
+            I’m a 22-year-old technical GTM specialist from San Jose and a Purdue graduate. My
             interests are in all things startup and technology, including AI,
             robotics, and more.
           </p>
