@@ -1,129 +1,146 @@
-import InteractiveDotField from "@/components/InteractiveDotField";
-import HomeNav from "@/components/HomeNav";
-import River from "@/components/River";
-import { resume } from "@/lib/resume";
-import Image from "next/image";
-import Link from "next/link";
+const links = [
+  { label: "Resume", href: "/resume.pdf" },
+  { label: "GitHub", href: "https://github.com/yashv0ra" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/yashvora06/" },
+];
 
-type SocialLinkId = "github" | "linkedin";
+const sidequests = [
+  "Got my first engineering internship by (literally) knocking on the cofounder's door",
+  "Been organizing 70+ entrant Super Smash Bros tournaments since sophomore year of high school and was personally ranked #710 in the world.",
+  "Used agentic loops & routines to automate eligible coursework as early as January 2026 with Codex. Used said skills (plus a lot of Linkedin/X research) to create a company-wide AI GTM brain in my first month full-time at Hyphen.",
+  "Had a total of 6 different leadership roles throughout college, spanning from consulting to orientation leadership to finance.",
+];
 
-type SocialLink = {
-  id: SocialLinkId;
-  href: string;
-  label: string;
-};
+const work = [
+  {
+    company: "Hyphen",
+    dates: "Jul – Oct 2026",
+    role: "GTM Engineer",
+    bullets: [
+      "Generated 47 meetings worth $2.6M in deal value, and co-owned the pipeline from discovery to close across 33 accounts.",
+      "Built an AI-native, company-wide GTM brain across Attio, Clay, Granola, NetSuite, Smartlead and HeyReach.",
+      "Led 7 large-scale assets for key clients such as Meta, Amazon and Google, and presented them.",
+      "Represented Hyphen at 2 conferences and 5 customer sites, including Angie’s, Aramark and Travis Air Force Base.",
+    ],
+  },
+  {
+    company: "Apple",
+    dates: "May – Aug 2025",
+    role: "Engineering Program Manager Intern",
+    bullets: [
+      "Built a system to cut conflicts in Apple’s internal feature development cycle, iterating with 20+ programs to raise SWE throughput 72%.",
+      "Ran timelines and execution for 3 feature sets in internal UX improvement initiatives.",
+      "Developed a RAG-based AI system that reads developer inputs and recommends cross-impacted teams.",
+      "Tracked issues and blockers across 180+ people, using SQL dashboards to optimize resources.",
+    ],
+  },
+  {
+    company: "Hyphen",
+    dates: "Jun – Aug 2024",
+    role: "Hardware Engineering Intern",
+    bullets: [
+      "Designed and hand-built a motor testing protocol (Arduino NFC, CAN, SolidWorks, Python), estimated to save 1,080+ engineer hours and $120k+ in damages a year.",
+      "Automated part of the sales funnel with Excel and Salesforce, generating ~15 new leads a month.",
+      "Wrote the customer case study behind Hyphen’s first Chipotle production launch (Aug 2024).",
+    ],
+  },
+];
 
-function getResumeLink(keyword: string): string | null {
-  const match = resume.basics.links.find((link) => link.label.toLowerCase().includes(keyword));
-  return match?.url ?? null;
-}
+const projects = [
+  {
+    name: "Boa",
+    tag: "Advising",
+    text: "GTM and fundraising advisor for a seed-stage startup building in procurement. Occasionally provide blankets, ramen, and other miscellaneous supplies.",
+  },
+  {
+    name: "Varsity Smash Bros.",
+    tag: "Community",
+    text: "Founded and captained Purdue’s first-ever Smash Bros. varsity team. Bootstrapped our funding and worked directly with administrators. We were one of the best teams in the Midwest, and the best in the country without an official esports program.",
+  },
+  {
+    name: "Buildspace",
+    tag: "AI · Nights & Weekends S5",
+    text: "Built a voice-to-voice agent before GPT-4o came out: An AI workout coach that would learn your routines and keep you motivated. Unfortunately, not the million-dollar idea.",
+  },
+];
 
-const socialLinkCandidates = [
-  { id: "github", href: getResumeLink("github"), label: "GitHub" },
-  { id: "linkedin", href: getResumeLink("linkedin"), label: "LinkedIn" },
-] satisfies Array<{ id: SocialLinkId; href: string | null; label: string }>;
-
-const socialLinks: SocialLink[] = socialLinkCandidates.filter(
-  (link): link is SocialLink => link.href !== null,
-);
-
-function SocialIcon({ id }: { id: SocialLinkId }) {
-  if (id === "github") {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        className="h-[1.1rem] w-[1.1rem]"
-        fill="currentColor"
-      >
-        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.016-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.467-1.335-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.042.138 3.003.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.234 1.91 1.234 3.22 0 4.606-2.807 5.628-5.48 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .321.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-      </svg>
-    );
-  }
-
+function Links({ className }: { className: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-[1.1rem] w-[1.1rem]"
-      fill="currentColor"
-    >
-      <path d="M20.447 20.452H16.89V14.87c0-1.331-.027-3.045-1.852-3.045-1.853 0-2.136 1.445-2.136 2.944v5.683H9.345V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
+    <nav className={className}>
+      {links.map((link) => (
+        <a key={link.label} href={link.href}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
   );
 }
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
-      <a href="/cinematic" aria-label="Enter Yash’s desk" title="Enter Yash’s desk" className="absolute right-5 top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-white/5 hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-orange)] sm:right-8 sm:top-7">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-      </a>
-      <InteractiveDotField />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),rgba(0,0,0,0.12)_55%,rgba(0,0,0,0.3))]" />
-
-      <main className="relative z-10 mx-auto grid min-h-screen w-full max-w-6xl items-center gap-12 px-6 pb-36 pt-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-44">
-        <div className="stagger-in">
-          <Link
-            href="/resume#about"
-            aria-label="View about section"
-            className="group relative mb-8 block h-28 w-28 overflow-hidden rounded-full ring-2 ring-[var(--accent-orange)]/70 ring-offset-4 ring-offset-[var(--surface-1)] transition-transform duration-300 hover:-rotate-3 hover:scale-105 sm:h-32 sm:w-32"
-          >
-            <Image
-              src="/profile.jpeg"
-              alt="Portrait of Yash Vora"
-              fill
-              sizes="128px"
-              className="object-cover"
-              priority
-            />
-          </Link>
-
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-orange)]">
-            Purdue IBE &rsquo;26 · Product Management
+    <main className="wrap">
+      <header className="hero">
+        <h1>Hi, I’m Yash Vora.</h1>
+        <p className="subtitle">I build self-evolving GTM systems.</p>
+        <Links className="links" />
+        <div className="intro">
+          <p>
+            I’m a 22-year-old technical GTM specialist from San Jose. My
+            interests are in all things startup and technology, including AI,
+            robotics, and more.
           </p>
-
-          <h1 className="font-display mt-3 text-6xl font-bold leading-[0.95] sm:text-7xl lg:text-8xl">
-            Yash
-            <br />
-            Vora
-          </h1>
-
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-            Blending business acumen with technical expertise to best solve complex open-ended
-            issues.
+          <p>
+            I thrive in roles where I can build GTM systems and work directly
+            with customers, as well as own projects from discovery through
+            delivery. Think forward-deployed GTM engineering, applied AI, or
+            technical outbound.
           </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${resume.basics.email}`}
-              className="lift inline-flex items-center gap-2 rounded-full bg-[var(--accent-orange)] px-5 py-2.5 text-sm font-semibold text-[#2a1607] transition-colors hover:bg-[var(--accent-orange-deep)] hover:text-[#fff5ee]"
-            >
-              Get in touch
-            </a>
-            {socialLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={link.label}
-                className="lift inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line-soft)] bg-white/[0.05] text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent-orange)]/50 hover:text-[var(--accent-orange)]"
-              >
-                <SocialIcon id={link.id} />
-              </a>
+          <p>
+            I&apos;m a generalist and a hustler at heart &amp; love
+            sidequesting. Here&apos;s a couple examples:
+          </p>
+          <ul className="sidequests">
+            {sidequests.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-          </div>
+          </ul>
         </div>
+      </header>
 
-        <div className="stagger-in">
-          <HomeNav />
-        </div>
-      </main>
+      <section className="section">
+        <h2>Work</h2>
+        {work.map((job) => (
+          <article key={`${job.company}-${job.dates}`} className="card">
+            <div className="card-head">
+              <strong className="company">{job.company}</strong>
+              <span className="meta">{job.dates}</span>
+            </div>
+            <p className="role">{job.role}</p>
+            <ul className="bullets">
+              {job.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden md:block">
-        <River />
-      </div>
-    </div>
+      <section className="section">
+        <h2>Projects</h2>
+        {projects.map((project) => (
+          <article key={project.name} className="card">
+            <div className="card-head">
+              <strong className="project">{project.name}</strong>
+              <span className="meta">{project.tag}</span>
+            </div>
+            <p className="body">{project.text}</p>
+          </article>
+        ))}
+      </section>
+
+      <footer className="footer">
+        <Links className="links small" />
+      </footer>
+    </main>
   );
 }
