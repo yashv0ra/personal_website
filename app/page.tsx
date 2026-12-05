@@ -5,10 +5,22 @@ const links = [
 ];
 
 const sidequests = [
-  "Got my first engineering internship by (literally) knocking on the cofounder's door",
-  "Been organizing 70+ entrant Super Smash Bros tournaments since sophomore year of high school and was personally ranked #710 in the world.",
-  "Used agentic loops & routines to automate eligible coursework as early as January 2026 with Codex. Used said skills (plus a lot of Linkedin/X research) to create a company-wide AI GTM brain in my first month full-time at Hyphen.",
-  "Had a total of 6 different leadership roles throughout college, spanning from consulting to orientation leadership to finance.",
+  {
+    lead: "Knocked on the cofounder’s door",
+    rest: " (literally) to land my first engineering internship.",
+  },
+  {
+    lead: "Ranked #710 in the world at Smash,",
+    rest: " and I’ve organized 70+ entrant tournaments since sophomore year of high school.",
+  },
+  {
+    lead: "Automated coursework with agentic loops",
+    rest: " in January 2026, then used those skills to build Hyphen’s company-wide AI GTM brain in my first month full-time.",
+  },
+  {
+    lead: "Held 6 leadership roles in college,",
+    rest: " from consulting to orientation leadership to finance.",
+  },
 ];
 
 const work = [
@@ -92,8 +104,11 @@ export default function Home() {
           <p>
             I thrive in roles where I can build GTM systems and work directly
             with customers, as well as own projects from discovery through
-            delivery. Think forward-deployed GTM engineering, applied AI, or
-            technical outbound.
+            delivery. Think{" "}
+            <strong>
+              forward-deployed GTM engineering, applied AI, or technical
+              outbound.
+            </strong>
           </p>
           <p>
             I&apos;m a generalist and a hustler at heart &amp; love
@@ -101,7 +116,10 @@ export default function Home() {
           </p>
           <ul className="sidequests">
             {sidequests.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item.lead}>
+                <strong>{item.lead}</strong>
+                {item.rest}
+              </li>
             ))}
           </ul>
         </div>
