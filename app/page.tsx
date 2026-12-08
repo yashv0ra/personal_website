@@ -97,13 +97,13 @@ export default function Home() {
         <Links className="links" />
         <div className="intro">
           <p>
-            I’m a 22-year-old technical GTM specialist from Palo Alto and a Purdue graduate. My
+            I’m a technical GTM specialist from Palo Alto and a Purdue graduate. My
             interests are in all things startup and technology, including AI,
             robotics, and more.
           </p>
           <p>
-            I thrive in roles where I can build GTM systems and work directly
-            with customers, as well as own projects from discovery through
+            My specialty is in building GTM systems and working directly with
+            customers, as well as owning projects from discovery through
             delivery. Think{" "}
             <strong>
               forward-deployed GTM engineering, applied AI, or technical
