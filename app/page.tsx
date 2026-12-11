@@ -46,7 +46,7 @@ const work = [
     dates: "Jul 2026 – Oct 2026",
     role: "GTM Engineer",
     bullets: [
-      "Generated 47 meetings with $10.5M in deal value, co-owned pipeline from discovery to close across 33 accounts",
+      "Generated 47 meetings with $5.3M in deal value, co-owned pipeline from discovery to close across 33 accounts",
       "Created an AI-native, company-wide GTM brain saving >30 hours/week across Attio, Clay, Granola, NetSuite",
       "Led development and presentation of 7 large-scale assets for key clients such as Meta, Amazon, Google",
       "Represented Hyphen at 2 conferences and 5 customer sites, including Angie’s, Aramark, and Travis Air Force Base",
