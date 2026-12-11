@@ -89,9 +89,23 @@ h1 {
   color: #a29d8f;
 }
 
-.intro strong {
+.intro strong,
+.body strong {
   color: #191918;
   font-weight: 600;
+}
+
+.inline-link {
+  color: #191918;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: #8c8778;
+}
+
+.inline-link:hover {
+  color: #55554f;
+  text-decoration-color: #55554f;
 }
 
 .section {
